@@ -1,0 +1,46 @@
+### stage: triage  (8.29 s)
+--- prompt ---
+Look at this photo of a Korean household document. Answer on ONE line in exactly this format:
+<type> | <Korean name of the shop, pharmacy or company>
+<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.
+--- raw ---
+pharmacy_envelope | 해살약국
+
+### stage: read_fields  (11.33 s)
+--- prompt ---
+Read this Korean pharmacy envelope photo. Return ONLY one JSON object, no markdown:
+{"pharmacy_ko":"Korean pharmacy name","medications":["medication name and strength"],"directions":"how to take it, e.g. 1일 3회 · 식후 30분","days_supply":integer or null,"take_until":"YYYY-MM-DD","take_until_evidence":"exact Korean text showing the take period","amount_krw":integer,"amount_evidence":"exact Korean text incl. the number","amount_label_ko":"label printed next to the number","unclear":"field names you could not read, or empty string"}
+Rules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.
+--- raw ---
+{
+    "pharmacy_ko": "한살약국",
+    "medications": ["아세티아미노펜정 500mg", "아목시실린캡솔 250mg"],
+    "directions": "1일 3회 · 식후 30분",
+    "days_supply": null,
+    "take_until": "2026.12.20",
+    "take_until_evidence": "2026.12.18 ~ 2026.12.20 (3일분)",
+    "amount_krw": 8400,
+    "amount_evidence": "8,400원",
+    "amount_label_ko": "수납금액"
+}
+
+### stage: zoom_reread  (5.52 s)
+--- prompt ---
+This is a zoomed crop of the top of a Korean pharmacy envelope. Read the pharmacy name exactly as printed, character by character. Return ONLY JSON: {"pharmacy_ko":"...","tel":"..."}
+--- raw ---
+{
+    "pharmacy_ko": "햇살약국",
+    "tel": "02-555-0142"
+}
+
+### stage: zoom_reread  (10.28 s)
+--- prompt ---
+This is a zoomed crop of a Korean pharmacy envelope. Read the medication names, directions and take period. Return ONLY JSON: {"medications":["name and strength"],"directions":"...","days_supply":integer or null,"take_until":"YYYY-MM-DD or null","take_until_evidence":"exact Korean text"}
+--- raw ---
+{
+    "medications": ["아세트아미노펜정 500mg", "아목시실린캡솔 250mg"],
+    "directions": "1일 3회 · 식후 30분",
+    "days_supply": 3,
+    "take_until": "2026.12.20",
+    "take_until_evidence": "2026.12.20 (3일분)"
+}

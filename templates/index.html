@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeeNote — everyday documents, read by VisionPsy2</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#0f6e66"/>
+      <path d="M8 24c4.5-7 9.8-10.5 16-10.5S35.5 17 40 24c-4.5 7-9.8 10.5-16 10.5S12.5 31 8 24z" fill="none" stroke="#fffdf8" stroke-width="3"/>
+      <circle cx="24" cy="24" r="5.2" fill="#fffdf8"/>
+      <path d="M17 38.5h14" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">SeeNote</span>
+      <span class="brand-sub">everyday documents → <b>what</b> · <b>by when</b> · <b>how much</b></span>
+    </div>
+  </div>
+  <div class="top-status">
+    <span class="pill pill-model" id="modelPill"><i class="dot"></i>VisionPsy2-850M · local · CPU</span>
+    <span class="pill">Everyday apps</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-title"><span class="num">1</span>Choose a document</div>
+      <div id="samples" class="samples"></div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+        <span class="dz-main">or drop a photo here</span>
+        <small>jpg / png · read on this machine only</small>
+      </label>
+    </section>
+
+    <section class="panel" id="photoCheckPanel" hidden>
+      <div class="panel-title"><span class="num">2</span>Photo check <small class="dim">OpenCV · no OCR</small></div>
+      <div id="photoCheck"></div>
+    </section>
+
+    <section class="panel" id="tracePanel" hidden>
+      <div class="panel-title"><span class="num">3</span>Agent trace <small class="dim">prompts + raw answers</small></div>
+      <div id="traceList" class="trace"></div>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div id="emptyState" class="empty">
+      <div class="empty-art">
+        <svg viewBox="0 0 220 150" aria-hidden="true">
+          <rect x="18" y="20" width="86" height="112" rx="8" fill="#fffdf8" stroke="#c9c1ad" stroke-width="2.5"/>
+          <path d="M32 44h58M32 60h48M32 76h54M32 92h40" stroke="#c9c1ad" stroke-width="4" stroke-linecap="round"/>
+          <rect x="116" y="34" width="86" height="98" rx="8" fill="#fffdf8" stroke="#c9c1ad" stroke-width="2.5" transform="rotate(4 159 83)"/>
+          <path d="M132 60l62 6M131 78l50 5M130 96l58 6" stroke="#0f6e66" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="159" cy="36" r="24" fill="none" stroke="#0f6e66" stroke-width="7"/>
+          <path d="M176 54l22 22" stroke="#0f6e66" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Point SeeNote at a pill envelope, a receipt or a utility bill.</h1>
+      <p>VisionPsy2 reads the photo on this machine. SeeNote answers <b>what it is</b>, <b>by when you must act</b> and <b>how much</b> — with the exact line it read, so you can check it against the photo.</p>
+      <div class="empty-chips">
+        <span>약봉투 · pharmacy envelope</span><span>영수증 · receipt</span><span>공과금 고지서 · utility bill</span>
+      </div>
+    </div>
+
+    <div id="progressState" class="progress" hidden>
+      <div class="progress-head">
+        <div class="spinner"></div>
+        <div>
+          <div class="progress-title">VisionPsy2-850M is reading the document…</div>
+          <div class="progress-sub" id="progressSub">first step is starting</div>
+        </div>
+        <div class="progress-timer" id="progressTimer">0.0s</div>
+      </div>
+      <ol class="progress-steps" id="progressSteps"></ol>
+    </div>
+
+    <div id="resultState" hidden>
+      <div class="result-head">
+        <div class="result-title-row">
+          <span class="doc-chip" id="docChip"></span>
+          <span class="issuer-wrap">
+            <span class="issuer-label">issuer</span>
+            <span class="issuer-name" id="issuerName"></span>
+            <span id="issuerBadge"></span>
+            <button class="link-btn" id="issuerFixBtn" type="button">Fix</button>
+          </span>
+        </div>
+        <div class="result-meta" id="resultMeta"></div>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card card-what" id="cardWhat"></article>
+        <article class="note-card card-when" id="cardWhen"></article>
+        <article class="note-card card-how" id="cardHow"></article>
+      </div>
+
+      <div class="photo-row">
+        <div class="panel photo-panel">
+          <div class="panel-title">Check against the photo <small class="dim" id="photoDims"></small></div>
+          <div class="photo-wrap" id="photoWrap">
+            <img id="docImage" alt="the document the user uploaded">
+            <div id="roiLayer"></div>
+          </div>
+          <div class="photo-foot" id="photoFoot"></div>
+        </div>
+        <div class="panel seen-panel">
+          <div class="panel-title">What VisionPsy2 saw <small class="dim" id="seenDims"></small></div>
+          <div id="zoomList" class="zoom-list"></div>
+          <div id="quotes" class="quotes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

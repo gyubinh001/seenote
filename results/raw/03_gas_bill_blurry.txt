@@ -1,0 +1,38 @@
+### stage: triage  (10.32 s)
+--- prompt ---
+Look at this photo of a Korean household document. Answer on ONE line in exactly this format:
+<type> | <Korean name of the shop, pharmacy or company>
+<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.
+--- raw ---
+utility_bill
+
+### stage: read_fields  (14.18 s)
+--- prompt ---
+Read this Korean utility bill photo. Return ONLY one JSON object, no markdown:
+{"issuer_ko":"the utility company name printed at the top, e.g. 푸른도시가스","bill_title":"the Korean document title, e.g. 도시가스 요금 납부 고지서","billing_month":"e.g. 2026년 11월분","usage":"e.g. 32 m³","amount_krw":integer,"amount_evidence":"exact Korean text incl. the number","amount_label_ko":"label printed next to the number","due_date":"YYYY-MM-DD","due_date_evidence":"exact Korean text incl. the date","unclear":"field names you could not read, or empty string"}
+Rules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.
+--- raw ---
+{
+    "issuer_ko": "푸른도시가스",
+    "bill_title": "도시가스 요금 납부 고지서",
+    "billing_month": "2026년 11월분",
+    "usage": "32 m³",
+    "amount_krw": 42380,
+    "amount_evidence": "42,380 원",
+    "amount_label_ko": "청구금액",
+    "due_date": "2026-12-31",
+    "due_date_evidence": "2026년 12월 31일"
+}
+
+### stage: zoom_reread  (10.76 s)
+--- prompt ---
+This is a zoomed crop of the amount box on a Korean gas bill. Return ONLY JSON: {"amount_krw":integer or null,"amount_evidence":"exact Korean text","amount_label_ko":"label printed next to the number","due_date":"YYYY-MM-DD or null","due_date_evidence":"exact Korean text","confident":true|false}
+--- raw ---
+{
+    "amount_krw": 42380,
+    "amount_evidence": "42,380 원",
+    "amount_label_ko": "청구금액",
+    "due_date": "2026년 12월 31일",
+    "due_date_evidence": "2026년 12월 31일",
+    "confident": true
+}

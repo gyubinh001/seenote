@@ -1,0 +1,294 @@
+{
+  "id": "03_gas_bill_blurry--2026-12-21",
+  "created_at": "2026-12-21T12:10:46+00:00",
+  "agent": {
+    "name": "SeeNote",
+    "version": "1.0.0",
+    "model": "VisionPsy2-850M (qvac/VisionPsy2-850M-GGUF q4_k_m-imat + mmproj q8, llama.cpp b13565, CPU)"
+  },
+  "source": {
+    "file": "03_gas_bill_blurry.jpg",
+    "width": 1000,
+    "height": 1400,
+    "quality": {
+      "width": 1000,
+      "height": 1400,
+      "sharpness_laplacian_var": 158.4,
+      "tenengrad": 5397.7,
+      "brightness": 190.7,
+      "sharpness_threshold": 600.0,
+      "verdict": "soft",
+      "flags": [
+        "soft_photo"
+      ]
+    }
+  },
+  "doc_type": "utility_bill",
+  "doc_type_label": {
+    "en": "Utility bill",
+    "ko": "공과금 고지서"
+  },
+  "issuer": {
+    "value": "푸른도시가스",
+    "confidence": "single",
+    "needs_check": false,
+    "readings": [
+      {
+        "source": "photo",
+        "value": "푸른도시가스"
+      }
+    ],
+    "note": "Single read from the full photo.",
+    "triage_guess": null
+  },
+  "what": {
+    "title_ko": "도시가스 요금 납부 고지서 2026년 11월분",
+    "subtitle_en": "푸른도시가스 bill · usage 32 m³",
+    "items": [
+      "사용량 32 m³"
+    ],
+    "items_confidence": "single",
+    "items_readings": [],
+    "directions": null,
+    "billing_month": "2026년 11월분",
+    "usage": "32 m³",
+    "what_confidence": "single"
+  },
+  "deadline": {
+    "date": "2026-12-31",
+    "label_en": "Payment due",
+    "label_ko": "납부기한",
+    "evidence": "2026년 12월 31일",
+    "confidence": "verified",
+    "needs_check": false,
+    "readings": [
+      {
+        "source": "photo",
+        "value": "2026-12-31"
+      },
+      {
+        "source": "zoom:box",
+        "value": "2026-12-31"
+      }
+    ],
+    "note": "Photo read and zoomed re-read agree.",
+    "derived": null,
+    "days_left": 10
+  },
+  "amount": {
+    "value_krw": 42380,
+    "label_ko": "청구금액",
+    "label_en": "Amount due",
+    "evidence": "42,380 원",
+    "confidence": "verified",
+    "needs_check": false,
+    "readings": [
+      {
+        "source": "photo",
+        "value": 42380
+      },
+      {
+        "source": "zoom:box",
+        "value": 42380
+      }
+    ],
+    "note": "Photo read and zoomed re-read agree."
+  },
+  "checks": [
+    {
+      "id": "photo_quality",
+      "status": "warn",
+      "message": "Photo looks soft (sharpness 158.4 < 600); a zoomed re-read is used to confirm key fields."
+    },
+    {
+      "id": "amount_evidence",
+      "status": "pass",
+      "message": "Amount ₩42,380 appears in the quoted text «42,380 원»."
+    },
+    {
+      "id": "due_date_evidence",
+      "status": "pass",
+      "message": "2026-12-31 matches the quoted text «2026년 12월 31일»."
+    }
+  ],
+  "flags": [
+    "soft_photo",
+    "photo_quality"
+  ],
+  "auto_corrections": [],
+  "manual_corrections": [],
+  "trace": [
+    {
+      "step": "photo_check",
+      "title": "Photo check (OpenCV — measures sharpness, reads no text)",
+      "detail": "sharpness 158.4 (soft below 600) · brightness 190.7 · 1000×1400 px → soft",
+      "quality": {
+        "width": 1000,
+        "height": 1400,
+        "sharpness_laplacian_var": 158.4,
+        "tenengrad": 5397.7,
+        "brightness": 190.7,
+        "sharpness_threshold": 600.0,
+        "verdict": "soft",
+        "flags": [
+          "soft_photo"
+        ]
+      },
+      "seconds": 0.02
+    },
+    {
+      "step": "triage",
+      "title": "VisionPsy2: what kind of document is this?",
+      "prompt": "Look at this photo of a Korean household document. Answer on ONE line in exactly this format:\n<type> | <Korean name of the shop, pharmacy or company>\n<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.",
+      "raw": "utility_bill",
+      "seconds": 10.32,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1081,
+        "total_tokens": 1084,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "doc_type": "utility_bill",
+        "issuer_guess": null
+      }
+    },
+    {
+      "step": "read_fields",
+      "title": "VisionPsy2: read the fields (full photo)",
+      "prompt": "Read this Korean utility bill photo. Return ONLY one JSON object, no markdown:\n{\"issuer_ko\":\"the utility company name printed at the top, e.g. 푸른도시가스\",\"bill_title\":\"the Korean document title, e.g. 도시가스 요금 납부 고지서\",\"billing_month\":\"e.g. 2026년 11월분\",\"usage\":\"e.g. 32 m³\",\"amount_krw\":integer,\"amount_evidence\":\"exact Korean text incl. the number\",\"amount_label_ko\":\"label printed next to the number\",\"due_date\":\"YYYY-MM-DD\",\"due_date_evidence\":\"exact Korean text incl. the date\",\"unclear\":\"field names you could not read, or empty string\"}\nRules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.",
+      "raw": "{\n    \"issuer_ko\": \"푸른도시가스\",\n    \"bill_title\": \"도시가스 요금 납부 고지서\",\n    \"billing_month\": \"2026년 11월분\",\n    \"usage\": \"32 m³\",\n    \"amount_krw\": 42380,\n    \"amount_evidence\": \"42,380 원\",\n    \"amount_label_ko\": \"청구금액\",\n    \"due_date\": \"2026-12-31\",\n    \"due_date_evidence\": \"2026년 12월 31일\"\n}",
+      "seconds": 14.18,
+      "usage": {
+        "completion_tokens": 146,
+        "prompt_tokens": 1198,
+        "total_tokens": 1344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "issuer_ko": "푸른도시가스",
+        "bill_title": "도시가스 요금 납부 고지서",
+        "billing_month": "2026년 11월분",
+        "usage": "32 m³",
+        "amount_krw": 42380,
+        "amount_evidence": "42,380 원",
+        "amount_label_ko": "청구금액",
+        "due_date": "2026-12-31",
+        "due_date_evidence": "2026년 12월 31일"
+      },
+      "parse_ok": true
+    },
+    {
+      "step": "validate",
+      "title": "Check the answer (rules, no model)",
+      "checks": [
+        {
+          "id": "photo_quality",
+          "status": "warn",
+          "message": "Photo looks soft (sharpness 158.4 < 600); a zoomed re-read is used to confirm key fields."
+        },
+        {
+          "id": "amount_evidence",
+          "status": "pass",
+          "message": "Amount ₩42,380 appears in the quoted text «42,380 원»."
+        },
+        {
+          "id": "due_date_evidence",
+          "status": "pass",
+          "message": "2026-12-31 matches the quoted text «2026년 12월 31일»."
+        }
+      ],
+      "detail": "WARN: Photo looks soft (sharpness 158.4 < 600); a zoomed re-read is used to confirm key fields. · PASS: Amount ₩42,380 appears in the quoted text «42,380 원». · PASS: 2026-12-31 matches the quoted text «2026년 12월 31일»."
+    },
+    {
+      "step": "zoom_reread",
+      "title": "VisionPsy2: zoomed re-read — box crop (×1.54)",
+      "prompt": "This is a zoomed crop of the amount box on a Korean gas bill. Return ONLY JSON: {\"amount_krw\":integer or null,\"amount_evidence\":\"exact Korean text\",\"amount_label_ko\":\"label printed next to the number\",\"due_date\":\"YYYY-MM-DD or null\",\"due_date_evidence\":\"exact Korean text\",\"confident\":true|false}",
+      "raw": "{\n    \"amount_krw\": 42380,\n    \"amount_evidence\": \"42,380 원\",\n    \"amount_label_ko\": \"청구금액\",\n    \"due_date\": \"2026년 12월 31일\",\n    \"due_date_evidence\": \"2026년 12월 31일\",\n    \"confident\": true\n}",
+      "seconds": 10.76,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 898,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "amount_krw": 42380,
+        "amount_evidence": "42,380 원",
+        "amount_label_ko": "청구금액",
+        "due_date": "2026년 12월 31일",
+        "due_date_evidence": "2026년 12월 31일",
+        "confident": true
+      },
+      "parse_ok": true,
+      "crop_name": "box",
+      "roi": {
+        "box_px": [
+          30,
+          644,
+          970,
+          1008
+        ],
+        "scale": 1.54
+      },
+      "crop_file": "results/crops/03_gas_bill_blurry-box.jpg"
+    },
+    {
+      "step": "compose",
+      "title": "Compose the note (template, no model)",
+      "detail": "WHAT: 도시가스 요금 납부 고지서 2026년 11월분 · BY WHEN: 2026-12-31 (Payment due) · HOW MUCH: ₩42,380."
+    }
+  ],
+  "raw_cycle": [
+    {
+      "stage": "triage",
+      "prompt": "Look at this photo of a Korean household document. Answer on ONE line in exactly this format:\n<type> | <Korean name of the shop, pharmacy or company>\n<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.",
+      "raw": "utility_bill",
+      "seconds": 10.32,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1081,
+        "total_tokens": 1084,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "stage": "read_fields",
+      "prompt": "Read this Korean utility bill photo. Return ONLY one JSON object, no markdown:\n{\"issuer_ko\":\"the utility company name printed at the top, e.g. 푸른도시가스\",\"bill_title\":\"the Korean document title, e.g. 도시가스 요금 납부 고지서\",\"billing_month\":\"e.g. 2026년 11월분\",\"usage\":\"e.g. 32 m³\",\"amount_krw\":integer,\"amount_evidence\":\"exact Korean text incl. the number\",\"amount_label_ko\":\"label printed next to the number\",\"due_date\":\"YYYY-MM-DD\",\"due_date_evidence\":\"exact Korean text incl. the date\",\"unclear\":\"field names you could not read, or empty string\"}\nRules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.",
+      "raw": "{\n    \"issuer_ko\": \"푸른도시가스\",\n    \"bill_title\": \"도시가스 요금 납부 고지서\",\n    \"billing_month\": \"2026년 11월분\",\n    \"usage\": \"32 m³\",\n    \"amount_krw\": 42380,\n    \"amount_evidence\": \"42,380 원\",\n    \"amount_label_ko\": \"청구금액\",\n    \"due_date\": \"2026-12-31\",\n    \"due_date_evidence\": \"2026년 12월 31일\"\n}",
+      "seconds": 14.18,
+      "usage": {
+        "completion_tokens": 146,
+        "prompt_tokens": 1198,
+        "total_tokens": 1344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "stage": "zoom_reread",
+      "prompt": "This is a zoomed crop of the amount box on a Korean gas bill. Return ONLY JSON: {\"amount_krw\":integer or null,\"amount_evidence\":\"exact Korean text\",\"amount_label_ko\":\"label printed next to the number\",\"due_date\":\"YYYY-MM-DD or null\",\"due_date_evidence\":\"exact Korean text\",\"confident\":true|false}",
+      "raw": "{\n    \"amount_krw\": 42380,\n    \"amount_evidence\": \"42,380 원\",\n    \"amount_label_ko\": \"청구금액\",\n    \"due_date\": \"2026년 12월 31일\",\n    \"due_date_evidence\": \"2026년 12월 31일\",\n    \"confident\": true\n}",
+      "seconds": 10.76,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 898,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 35.4,
+  "ics": true
+}

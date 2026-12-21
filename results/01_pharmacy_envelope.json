@@ -1,0 +1,395 @@
+{
+  "id": "01_pharmacy_envelope--2026-12-21",
+  "created_at": "2026-12-21T12:09:22+00:00",
+  "agent": {
+    "name": "SeeNote",
+    "version": "1.0.0",
+    "model": "VisionPsy2-850M (qvac/VisionPsy2-850M-GGUF q4_k_m-imat + mmproj q8, llama.cpp b13565, CPU)"
+  },
+  "source": {
+    "file": "01_pharmacy_envelope.jpg",
+    "width": 1000,
+    "height": 1400,
+    "quality": {
+      "width": 1000,
+      "height": 1400,
+      "sharpness_laplacian_var": 1256.1,
+      "tenengrad": 25040.4,
+      "brightness": 228.1,
+      "sharpness_threshold": 600.0,
+      "verdict": "sharp",
+      "flags": []
+    }
+  },
+  "doc_type": "pharmacy_envelope",
+  "doc_type_label": {
+    "en": "Pharmacy envelope",
+    "ko": "약봉투"
+  },
+  "issuer": {
+    "value": "햇살약국",
+    "confidence": "corrected",
+    "needs_check": true,
+    "readings": [
+      {
+        "source": "photo",
+        "value": "한살약국"
+      },
+      {
+        "source": "zoom:header",
+        "value": "햇살약국"
+      }
+    ],
+    "note": "VisionPsy2 gave two readings — photo: '한살약국', zoomed crop: '햇살약국'. Showing the zoomed-crop reading; please check the photo.",
+    "triage_guess": "해살약국"
+  },
+  "what": {
+    "title_ko": "아세트아미노펜정 500mg · 아목시실린캡솔 250mg",
+    "subtitle_en": "Pharmacy envelope from 햇살약국",
+    "items": [
+      "아세트아미노펜정 500mg",
+      "아목시실린캡솔 250mg"
+    ],
+    "items_confidence": "corrected",
+    "items_readings": [
+      {
+        "source": "photo",
+        "value": [
+          "아세티아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ]
+      },
+      {
+        "source": "zoom:body",
+        "value": [
+          "아세트아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ]
+      }
+    ],
+    "directions": "1일 3회 · 식후 30분",
+    "directions_confidence": "verified",
+    "directions_readings": [
+      {
+        "source": "photo",
+        "value": "1일 3회 · 식후 30분"
+      },
+      {
+        "source": "zoom:body",
+        "value": "1일 3회 · 식후 30분"
+      }
+    ],
+    "days_supply": 3,
+    "what_confidence": "corrected"
+  },
+  "deadline": {
+    "date": "2026-12-20",
+    "label_en": "Take until",
+    "label_ko": "복용기간",
+    "evidence": "2026.12.20 (3일분)",
+    "confidence": "verified",
+    "needs_check": false,
+    "readings": [
+      {
+        "source": "photo",
+        "value": "2026-12-20"
+      },
+      {
+        "source": "zoom:body",
+        "value": "2026-12-20"
+      }
+    ],
+    "note": "Photo read and zoomed re-read agree.",
+    "derived": null,
+    "days_supply": 3,
+    "days_left": -1
+  },
+  "amount": {
+    "value_krw": 8400,
+    "label_ko": "수납금액",
+    "label_en": "Amount paid",
+    "evidence": "8,400원",
+    "confidence": "single",
+    "needs_check": false,
+    "readings": [
+      {
+        "source": "photo",
+        "value": 8400
+      }
+    ],
+    "note": "Single read from the full photo."
+  },
+  "checks": [
+    {
+      "id": "photo_quality",
+      "status": "pass",
+      "message": "Photo is sharp (sharpness 1256.1)."
+    },
+    {
+      "id": "amount_evidence",
+      "status": "pass",
+      "message": "Amount ₩8,400 appears in the quoted text «8,400원»."
+    },
+    {
+      "id": "take_until_evidence",
+      "status": "pass",
+      "message": "2026-12-20 matches the quoted text «2026.12.18 ~ 2026.12.20 (3일분)»."
+    },
+    {
+      "id": "date_sanity",
+      "status": "warn",
+      "message": "take_until 2026-12-20 is already 1 day(s) in the past."
+    }
+  ],
+  "flags": [
+    "date_sanity"
+  ],
+  "auto_corrections": [
+    {
+      "field": "issuer",
+      "from": "한살약국",
+      "to": "햇살약국",
+      "by": "zoom re-read"
+    },
+    {
+      "field": "medications",
+      "from": [
+        "아세티아미노펜정 500mg",
+        "아목시실린캡솔 250mg"
+      ],
+      "to": [
+        "아세트아미노펜정 500mg",
+        "아목시실린캡솔 250mg"
+      ],
+      "by": "zoom re-read"
+    }
+  ],
+  "manual_corrections": [],
+  "trace": [
+    {
+      "step": "photo_check",
+      "title": "Photo check (OpenCV — measures sharpness, reads no text)",
+      "detail": "sharpness 1256.1 (soft below 600) · brightness 228.1 · 1000×1400 px → sharp",
+      "quality": {
+        "width": 1000,
+        "height": 1400,
+        "sharpness_laplacian_var": 1256.1,
+        "tenengrad": 25040.4,
+        "brightness": 228.1,
+        "sharpness_threshold": 600.0,
+        "verdict": "sharp",
+        "flags": []
+      },
+      "seconds": 0.02
+    },
+    {
+      "step": "triage",
+      "title": "VisionPsy2: what kind of document is this?",
+      "prompt": "Look at this photo of a Korean household document. Answer on ONE line in exactly this format:\n<type> | <Korean name of the shop, pharmacy or company>\n<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.",
+      "raw": "pharmacy_envelope | 해살약국",
+      "seconds": 8.29,
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 1081,
+        "total_tokens": 1091,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "doc_type": "pharmacy_envelope",
+        "issuer_guess": "해살약국"
+      }
+    },
+    {
+      "step": "read_fields",
+      "title": "VisionPsy2: read the fields (full photo)",
+      "prompt": "Read this Korean pharmacy envelope photo. Return ONLY one JSON object, no markdown:\n{\"pharmacy_ko\":\"Korean pharmacy name\",\"medications\":[\"medication name and strength\"],\"directions\":\"how to take it, e.g. 1일 3회 · 식후 30분\",\"days_supply\":integer or null,\"take_until\":\"YYYY-MM-DD\",\"take_until_evidence\":\"exact Korean text showing the take period\",\"amount_krw\":integer,\"amount_evidence\":\"exact Korean text incl. the number\",\"amount_label_ko\":\"label printed next to the number\",\"unclear\":\"field names you could not read, or empty string\"}\nRules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.",
+      "raw": "{\n    \"pharmacy_ko\": \"한살약국\",\n    \"medications\": [\"아세티아미노펜정 500mg\", \"아목시실린캡솔 250mg\"],\n    \"directions\": \"1일 3회 · 식후 30분\",\n    \"days_supply\": null,\n    \"take_until\": \"2026.12.20\",\n    \"take_until_evidence\": \"2026.12.18 ~ 2026.12.20 (3일분)\",\n    \"amount_krw\": 8400,\n    \"amount_evidence\": \"8,400원\",\n    \"amount_label_ko\": \"수납금액\"\n}",
+      "seconds": 11.33,
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 1179,
+        "total_tokens": 1356,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "pharmacy_ko": "한살약국",
+        "medications": [
+          "아세티아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ],
+        "directions": "1일 3회 · 식후 30분",
+        "days_supply": null,
+        "take_until": "2026.12.20",
+        "take_until_evidence": "2026.12.18 ~ 2026.12.20 (3일분)",
+        "amount_krw": 8400,
+        "amount_evidence": "8,400원",
+        "amount_label_ko": "수납금액"
+      },
+      "parse_ok": true
+    },
+    {
+      "step": "validate",
+      "title": "Check the answer (rules, no model)",
+      "checks": [
+        {
+          "id": "photo_quality",
+          "status": "pass",
+          "message": "Photo is sharp (sharpness 1256.1)."
+        },
+        {
+          "id": "amount_evidence",
+          "status": "pass",
+          "message": "Amount ₩8,400 appears in the quoted text «8,400원»."
+        },
+        {
+          "id": "take_until_evidence",
+          "status": "pass",
+          "message": "2026-12-20 matches the quoted text «2026.12.18 ~ 2026.12.20 (3일분)»."
+        },
+        {
+          "id": "date_sanity",
+          "status": "warn",
+          "message": "take_until 2026-12-20 is already 1 day(s) in the past."
+        }
+      ],
+      "detail": "PASS: Photo is sharp (sharpness 1256.1). · PASS: Amount ₩8,400 appears in the quoted text «8,400원». · PASS: 2026-12-20 matches the quoted text «2026.12.18 ~ 2026.12.20 (3일분)». · WARN: take_until 2026-12-20 is already 1 day(s) in the past."
+    },
+    {
+      "step": "zoom_reread",
+      "title": "VisionPsy2: zoomed re-read — header crop (×1.45)",
+      "prompt": "This is a zoomed crop of the top of a Korean pharmacy envelope. Read the pharmacy name exactly as printed, character by character. Return ONLY JSON: {\"pharmacy_ko\":\"...\",\"tel\":\"...\"}",
+      "raw": "{\n    \"pharmacy_ko\": \"햇살약국\",\n    \"tel\": \"02-555-0142\"\n}",
+      "seconds": 5.52,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 642,
+        "total_tokens": 678,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "pharmacy_ko": "햇살약국",
+        "tel": "02-555-0142"
+      },
+      "parse_ok": true,
+      "crop_name": "header",
+      "roi": {
+        "box_px": [
+          0,
+          0,
+          1000,
+          280
+        ],
+        "scale": 1.45
+      },
+      "crop_file": "results/crops/01_pharmacy_envelope-header.jpg"
+    },
+    {
+      "step": "zoom_reread",
+      "title": "VisionPsy2: zoomed re-read — body crop (×1.45)",
+      "prompt": "This is a zoomed crop of a Korean pharmacy envelope. Read the medication names, directions and take period. Return ONLY JSON: {\"medications\":[\"name and strength\"],\"directions\":\"...\",\"days_supply\":integer or null,\"take_until\":\"YYYY-MM-DD or null\",\"take_until_evidence\":\"exact Korean text\"}",
+      "raw": "{\n    \"medications\": [\"아세트아미노펜정 500mg\", \"아목시실린캡솔 250mg\"],\n    \"directions\": \"1일 3회 · 식후 30분\",\n    \"days_supply\": 3,\n    \"take_until\": \"2026.12.20\",\n    \"take_until_evidence\": \"2026.12.20 (3일분)\"\n}",
+      "seconds": 10.28,
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 1023,
+        "total_tokens": 1133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "parsed": {
+        "medications": [
+          "아세트아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ],
+        "directions": "1일 3회 · 식후 30분",
+        "days_supply": 3,
+        "take_until": "2026.12.20",
+        "take_until_evidence": "2026.12.20 (3일분)"
+      },
+      "parse_ok": true,
+      "crop_name": "body",
+      "roi": {
+        "box_px": [
+          0,
+          588,
+          1000,
+          1050
+        ],
+        "scale": 1.45
+      },
+      "crop_file": "results/crops/01_pharmacy_envelope-body.jpg"
+    },
+    {
+      "step": "compose",
+      "title": "Compose the note (template, no model)",
+      "detail": "WHAT: 아세트아미노펜정 500mg · 아목시실린캡솔 250mg · BY WHEN: 2026-12-20 (Take until) · HOW MUCH: ₩8,400."
+    }
+  ],
+  "raw_cycle": [
+    {
+      "stage": "triage",
+      "prompt": "Look at this photo of a Korean household document. Answer on ONE line in exactly this format:\n<type> | <Korean name of the shop, pharmacy or company>\n<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.",
+      "raw": "pharmacy_envelope | 해살약국",
+      "seconds": 8.29,
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 1081,
+        "total_tokens": 1091,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "stage": "read_fields",
+      "prompt": "Read this Korean pharmacy envelope photo. Return ONLY one JSON object, no markdown:\n{\"pharmacy_ko\":\"Korean pharmacy name\",\"medications\":[\"medication name and strength\"],\"directions\":\"how to take it, e.g. 1일 3회 · 식후 30분\",\"days_supply\":integer or null,\"take_until\":\"YYYY-MM-DD\",\"take_until_evidence\":\"exact Korean text showing the take period\",\"amount_krw\":integer,\"amount_evidence\":\"exact Korean text incl. the number\",\"amount_label_ko\":\"label printed next to the number\",\"unclear\":\"field names you could not read, or empty string\"}\nRules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.",
+      "raw": "{\n    \"pharmacy_ko\": \"한살약국\",\n    \"medications\": [\"아세티아미노펜정 500mg\", \"아목시실린캡솔 250mg\"],\n    \"directions\": \"1일 3회 · 식후 30분\",\n    \"days_supply\": null,\n    \"take_until\": \"2026.12.20\",\n    \"take_until_evidence\": \"2026.12.18 ~ 2026.12.20 (3일분)\",\n    \"amount_krw\": 8400,\n    \"amount_evidence\": \"8,400원\",\n    \"amount_label_ko\": \"수납금액\"\n}",
+      "seconds": 11.33,
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 1179,
+        "total_tokens": 1356,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "stage": "zoom_reread",
+      "prompt": "This is a zoomed crop of the top of a Korean pharmacy envelope. Read the pharmacy name exactly as printed, character by character. Return ONLY JSON: {\"pharmacy_ko\":\"...\",\"tel\":\"...\"}",
+      "raw": "{\n    \"pharmacy_ko\": \"햇살약국\",\n    \"tel\": \"02-555-0142\"\n}",
+      "seconds": 5.52,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 642,
+        "total_tokens": 678,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "stage": "zoom_reread",
+      "prompt": "This is a zoomed crop of a Korean pharmacy envelope. Read the medication names, directions and take period. Return ONLY JSON: {\"medications\":[\"name and strength\"],\"directions\":\"...\",\"days_supply\":integer or null,\"take_until\":\"YYYY-MM-DD or null\",\"take_until_evidence\":\"exact Korean text\"}",
+      "raw": "{\n    \"medications\": [\"아세트아미노펜정 500mg\", \"아목시실린캡솔 250mg\"],\n    \"directions\": \"1일 3회 · 식후 30분\",\n    \"days_supply\": 3,\n    \"take_until\": \"2026.12.20\",\n    \"take_until_evidence\": \"2026.12.20 (3일분)\"\n}",
+      "seconds": 10.28,
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 1023,
+        "total_tokens": 1133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 35.7,
+  "ics": true
+}

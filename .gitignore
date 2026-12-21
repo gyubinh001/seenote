@@ -1,0 +1,16 @@
+# Model weights and llama.cpp binaries (downloaded by scripts/setup.sh)
+models/
+.tools/
+models
+.tools
+# Runtime uploads / corrections
+data/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# transient server log from reproduce_results.py
+results/server.log
+data/

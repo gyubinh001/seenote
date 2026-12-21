@@ -1,0 +1,38 @@
+### stage: triage  (8.89 s)
+--- prompt ---
+Look at this photo of a Korean household document. Answer on ONE line in exactly this format:
+<type> | <Korean name of the shop, pharmacy or company>
+<type> must be one of: pharmacy_envelope, receipt, utility_bill, other. Copy the Korean name exactly as printed. No other text.
+--- raw ---
+receipt
+
+### stage: read_fields  (14.15 s)
+--- prompt ---
+Read this Korean receipt photo. Return ONLY one JSON object, no markdown:
+{"merchant_ko":"Korean shop name","purchase_date":"YYYY-MM-DD","purchase_date_evidence":"exact Korean text showing the date","items":["item name and price"],"total_krw":integer,"total_evidence":"exact Korean text incl. the number","return_rule_ko":"exact Korean sentence about exchange or refund if one is printed, else null","return_days":integer or null,"unclear":"field names you could not read, or empty string"}
+Rules: copy Korean exactly as printed; if a value is not visible write null and put its field name in unclear. Never guess a number or a date.
+--- raw ---
+{
+    "merchant_ko": "푸른문구사",
+    "purchase_date": "2026-12-19",
+    "purchase_date_evidence": "2026-12-19 14:32",
+    "items": [
+        "A4용지 1박스 12,900원",
+        "불펜 세트 0.5mm 3,500원",
+        "파일철 2개입 3,600원"
+    ],
+    "total_krw": 20000,
+    "total_evidence": "20,000원",
+    "return_rule_ko": "이전 거래에서 환불이 불가능",
+    "return_days": null,
+    "unclear": ""
+}
+
+### stage: zoom_reread  (5.12 s)
+--- prompt ---
+This is the bottom part of a Korean receipt. One printed line is about exchange or refund (it contains the Korean word 환불). Copy that full line exactly in Korean and give the number of days as an integer. Return ONLY JSON: {"return_rule_ko":"the full Korean line","return_days":integer or null}
+--- raw ---
+{
+    "return_rule_ko": "교환·환불은 구입일로부터 14일 이내",
+    "return_days": 14
+}

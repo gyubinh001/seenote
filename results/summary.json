@@ -1,0 +1,91 @@
+[
+  {
+    "sample": "01_pharmacy_envelope",
+    "doc_type": "pharmacy_envelope",
+    "issuer": "햇살약국",
+    "issuer_confidence": "corrected",
+    "what": "아세트아미노펜정 500mg · 아목시실린캡솔 250mg",
+    "deadline": "2026-12-20",
+    "deadline_label": "Take until",
+    "deadline_confidence": "verified",
+    "amount_krw": 8400,
+    "amount_label": "Amount paid",
+    "amount_confidence": "single",
+    "flags": [
+      "date_sanity"
+    ],
+    "auto_corrections": [
+      {
+        "field": "issuer",
+        "from": "한살약국",
+        "to": "햇살약국",
+        "by": "zoom re-read"
+      },
+      {
+        "field": "medications",
+        "from": [
+          "아세티아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ],
+        "to": [
+          "아세트아미노펜정 500mg",
+          "아목시실린캡솔 250mg"
+        ],
+        "by": "zoom re-read"
+      }
+    ],
+    "elapsed_seconds": 35.7,
+    "quality": "sharp",
+    "sharpness": 1256.1
+  },
+  {
+    "sample": "02_receipt",
+    "doc_type": "receipt",
+    "issuer": "푸른문구사",
+    "issuer_confidence": "single",
+    "what": "푸른문구사 · 3개 품목",
+    "deadline": "2027-01-02",
+    "deadline_label": "Return deadline",
+    "deadline_confidence": "corrected",
+    "amount_krw": 20000,
+    "amount_label": "Total paid",
+    "amount_confidence": "single",
+    "flags": [
+      "date_sanity",
+      "return_rule",
+      "deadline_needs_check"
+    ],
+    "auto_corrections": [
+      {
+        "field": "return_rule",
+        "from": "이전 거래에서 환불이 불가능",
+        "to": "교환·환불은 구입일로부터 14일 이내",
+        "by": "zoom re-read"
+      }
+    ],
+    "elapsed_seconds": 28.3,
+    "quality": "sharp",
+    "sharpness": 1544.9
+  },
+  {
+    "sample": "03_gas_bill_blurry",
+    "doc_type": "utility_bill",
+    "issuer": "푸른도시가스",
+    "issuer_confidence": "single",
+    "what": "도시가스 요금 납부 고지서 2026년 11월분",
+    "deadline": "2026-12-31",
+    "deadline_label": "Payment due",
+    "deadline_confidence": "verified",
+    "amount_krw": 42380,
+    "amount_label": "Amount due",
+    "amount_confidence": "verified",
+    "flags": [
+      "soft_photo",
+      "photo_quality"
+    ],
+    "auto_corrections": [],
+    "elapsed_seconds": 35.4,
+    "quality": "soft",
+    "sharpness": 158.4
+  }
+]
