@@ -250,6 +250,13 @@
     $("#issuerName").textContent = r.issuer.value || "—";
     const ib = $("#issuerBadge"); ib.innerHTML = "";
     ib.append(chipFor(r.issuer.confidence, (r.user_confirmed || []).includes("issuer")));
+    let cbtn = $("#issuerConfirmBtn");
+    if (!cbtn) {
+      cbtn = el("button", { class: "btn btn-ok", id: "issuerConfirmBtn", type: "button", text: "Looks right ✓" });
+      ib.after(cbtn);
+    }
+    cbtn.style.display = (r.issuer.needs_check && !(r.user_confirmed || []).includes("issuer")) ? "" : "none";
+    cbtn.onclick = () => confirmField("issuer");
     $("#issuerFixBtn").onclick = () => openInlineFix($("#issuerName").parentElement, r.issuer.value, async (val) => {
       await fixField(rid, "issuer", val);
     });
@@ -270,8 +277,8 @@
     renderTrace(r);
   }
 
-  function openInlineFix(container, current, onSave) {
-    const existing = container.querySelector(".fix-form");
+  function openInlineFix(container, current, onSave, onCancel) {
+    const existing = container.querySelector(":scope > .fix-form");
     if (existing) { existing.remove(); return; }
     const input = el("input", { type: "text", value: current || "" });
     const form = el("form", { class: "fix-form",
@@ -284,7 +291,7 @@
       } });
     form.append(input,
       el("button", { class: "btn btn-primary", type: "submit", text: "Save" }),
-      el("button", { class: "btn", type: "button", text: "Cancel", onclick: () => form.remove() }));
+      el("button", { class: "btn", type: "button", text: "Cancel", onclick: () => { form.remove(); if (onCancel) onCancel(); } }));
     container.append(form);
     input.focus(); input.select();
   }
@@ -349,7 +356,9 @@
           el("span", { class: "it-text", text: it }),
           el("button", { class: "link-btn", type: "button", text: "Fix", onclick: (ev) => {
             const row = ev.target.closest("li");
-            openInlineFix(row, it, (v) => fixField("what.items", v, idx));
+            row.classList.add("editing");
+            openInlineFix(row, it, (v) => { row.classList.remove("editing"); return fixField("what.items", v, idx); },
+              () => row.classList.remove("editing"));
           } }));
         ul.append(li);
       });

@@ -214,7 +214,9 @@ body {
 .nc-rel { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .nc-rel b { color: var(--amber); }
 .nc-items { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
-.nc-items li { display: flex; align-items: center; gap: 6px; font-size: 13.5px; background: #f8f6ef; border: 1px solid var(--line-soft); border-radius: 9px; padding: 5px 8px; }
+.nc-items li { display: flex; align-items: center; gap: 6px; font-size: 13.5px; background: #f8f6ef; border: 1px solid var(--line-soft); border-radius: 9px; padding: 5px 8px; flex-wrap: wrap; }
+.nc-items li.editing .it-text, .nc-items li.editing > .link-btn { display: none; }
+.nc-items li .fix-form { flex-basis: 100%; margin-top: 2px; }
 .nc-items li .it-text { flex: 1; min-width: 0; word-break: break-word; }
 .nc-extra { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
 .nc-extra .k { color: var(--muted); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-right: 4px; }

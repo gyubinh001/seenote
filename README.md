@@ -4,6 +4,8 @@
 
 Built for the **Tether VisionPsy Hackathon: Build Agents That See** (DoraHacks) — track **01 · Everyday apps**.
 
+**▶ Demo video (1:51, English, public): https://youtu.be/zHELvVvH3Xw** · Results: [`RESULTS.md`](RESULTS.md) · DoraHacks answers: [`docs/FORM_ANSWERS.md`](docs/FORM_ANSWERS.md)
+
 <p align="center">
   <img src="docs/screens/01-01_pharmacy_envelope-full.png" alt="SeeNote reading a pharmacy envelope" width="900"/>
 </p>
